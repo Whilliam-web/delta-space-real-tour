@@ -11,7 +11,8 @@
 [hidden]{display:none!important}body{margin:0;color:white;background:#172443;overflow:hidden;font:600 15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;touch-action:none;overscroll-behavior:none}
 button,input{font:inherit;color:inherit;border:none;cursor:pointer;touch-action:manipulation}button{display:flex;justify-content:center;align-items:center;gap:9px;background:transparent;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.1)}button:active{transform:scale(.96)}button:focus-visible{outline:3px solid #ffba53;outline-offset:5px}
 #view,#loading,#dim{display:flex;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-#view{cursor:grab}#view:active{cursor:grabbing}#loading{background:linear-gradient(150deg,#141f41,#384b7d);align-items:center;justify-content:center;gap:18px;z-index:8;flex-direction:column;padding:24px}
+#view{cursor:default}body.aiming #view{cursor:none}body.outside #view{cursor:grab}body.outside #view:active{cursor:grabbing}
+#loading{background:linear-gradient(150deg,#141f41,#384b7d);align-items:center;justify-content:center;gap:18px;z-index:8;flex-direction:column;padding:24px}
 #loading strong{font-size:24px;letter-spacing:3px}#loading div{color:#ffbf55}#loading span{background:var(--gold);height:3px;animation:load 1.4s infinite alternate;width:122px;border-radius:8px}@keyframes load{from{transform:scaleX(.1)}}
 header{position:fixed;display:flex;align-items:flex-start;justify-content:space-between;left:var(--o);right:var(--r);top:var(--t);pointer-events:none;gap:8px}
 nav,#place,.glass,#action{display:flex;align-items:center}nav{gap:12px;pointer-events:auto}.glass,.icon{color:#fffdf6;background:linear-gradient(120deg,#273761f5,#192341f0);box-shadow:var(--shadow);border:2px solid #fffcf0;outline:2px solid #162448}
@@ -1752,7 +1753,7 @@ const player={x:0,z:4.716,a:0,pitch:-.059},hero=createWalker(),radius=.195,keys=
 let en=false,loud=true,ac,third=false,near=null,tab='',route=null,phase=0,strength=0,paused=false,elapsed=0,changed=true,turn=PI,eyeHeight=1.59,yawCam=0;
 try{en=localStorage.getItem('ds-lang')==='en';loud=localStorage.getItem('ds-audio')!=='off'}catch{}
 function tr(a,b){return en?b:a}
-const desk=()=>!matchMedia('(pointer:coarse),(max-width:740px)').matches;
+const desk=()=>matchMedia('(pointer:fine)').matches||!matchMedia('(pointer:coarse),(max-width:740px)').matches;
 function armAudio(){
  if(!loud)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}
 }
@@ -1803,10 +1804,10 @@ function controls(){
  for(const [id,n] of [['audio',loud?tr('关闭音效','Mute'):tr('打开音效','Sound on')],['guide',tr('空间导览','Floor guide')+' (M)'],['settings',tr('漫游设置','Settings')],['cameraToggle',camName],['stop',tr('停止带路','Stop')],['close',tr('关闭','Close')]]){
  $(id).title=n;$(id).setAttribute('aria-label',n)
  }
- $('brief').textContent=tr('左手摇杆行走，右手滑动转头','Walk with the stick · Drag to look');
- $('controls').innerHTML=[['WASD',tr('行走','Walk')],['↔',tr('拖动转头','Drag to look')],['V',camName],['M',tr('导览','Map')]].map(([k,v])=>'<span><i class="key">'+k+'</i>'+v+'</span>').join('');
+ $('brief').textContent=desk()?tr('移动鼠标转头 · WASD 行走','Mouse look · WASD to walk'):tr('左手摇杆行走，右手滑动转头','Walk with the stick · Drag to look');
+ mouseHints();
  $('lang').textContent=en?'中文':'English';$('mode').textContent=camName+'   ·   V';
- $('guideText').textContent=desk()?tr('用 WASD 移动，拖动鼠标环顾四周。方向键也可以行走和转身。靠近门或物件，按 E 互动。按住 Shift 快走，按 Esc 返回。','WASD to walk. Drag to look. Arrow keys to move and turn. E to interact. Shift to walk faster. Esc to go back.'):tr('左手按住摇杆行走，右手在画面上滑动转头。靠近门或物件时点互动按钮。点相机切换视角。','Walk with the left stick. Swipe to look. Tap the action to interact. Tap the camera to switch views.');
+ $('guideText').textContent=desk()?tr('移动鼠标环顾，按 WASD 行走，按住 Shift 快走。按行走键、Enter 或单击画面可锁定鼠标，连续转身。按 Esc 释放鼠标。靠近门或物件时按 E 互动，锁定后也可单击左键。按 M 打开导览，按 V 切换视角。','Move the mouse to look around. Walk with WASD, hold Shift for speed. Walk, press Enter or click the scene to lock the cursor for continuous turning. Esc releases it. Press E to interact or left-click while locked. M opens the map. V switches views.'):tr('左手按住摇杆行走，右手在画面上滑动转头。靠近门或物件时点互动按钮。点相机切换视角。','Walk with the left stick. Swipe to look. Tap the action to interact. Tap the camera to switch views.');
  $('angle').textContent=tr('视野','Field of view')+'  '+$('fov').value+'°';
  $('reset').textContent=tr('回到入口','Back to the entrance');
  $('sheetTitle').textContent=tab==='map'?tr('13F 空间导览','13F · Floor guide'):tr('漫游设置','Settings');
@@ -1819,10 +1820,10 @@ function controls(){
 }
 function show(where=''){
  if(tab==='orbit')endOrbit();
- tab=where;resetControls();$('dim').hidden=!tab;$('menuBox').hidden=tab!=='menu';$('mapBox').hidden=tab!=='map';$('dialogue').hidden=true;$('brief').hidden=true;
+ tab=where;resetControls();if(tab)releaseMouse();$('dim').hidden=!tab;$('menuBox').hidden=tab!=='menu';$('mapBox').hidden=tab!=='map';$('dialogue').hidden=true;$('brief').hidden=true;
  controls();if(tab){$('sheet').scrollTop=0;$('close').focus({preventScroll:true})}
 }
-function say(cn,english){route=null;$('speech').textContent=tr(cn,english);$('dialogue').hidden=false;$('action').hidden=true;$('brief').hidden=true;resetControls()}
+function say(cn,english){route=null;releaseMouse();$('speech').textContent=tr(cn,english);$('dialogue').hidden=false;$('action').hidden=true;$('brief').hidden=true;resetControls()}
 function closeSpeech(){$('dialogue').hidden=true;changed=true}
 function nearest(){
  let best=Infinity,current=null;
@@ -1860,27 +1861,97 @@ $('audio').onclick=()=>{loud=!loud;armAudio();sound('bell');try{localStorage.set
 $('lang').onclick=()=>{en=!en;try{localStorage.setItem('ds-lang',en?'en':'zh')}catch{}controls()};
 $('reset').onclick=()=>{Object.assign(player,{x:0,z:4.716,a:0,pitch:-.062});turn=PI;boom=3.36;route=null;doors.forEach(d=>d.open=false);show()};
 $('fov').oninput=()=>{controls();size()};
+// A browser can only grab the cursor from a user gesture. Until the first
+// walk key or click, use in-window motion. Esc always leaves the view still.
+const canvas=$('view');
+let mouseMode='ready',lastMouse=null;
+function mouseHints(){
+ const free=mouseMode==='free';
+ document.body.classList.toggle('aiming',!free);
+ const hints=[['WASD',tr('行走','Walk')]];
+ if(free)hints.push(['Enter',tr('继续环顾','Resume look')]);
+ else {
+   hints.push(['↔',tr('移动鼠标转头','Mouse look')]);
+   hints.push(['Esc',tr('释放鼠标','Free cursor')])
+ }
+ hints.push(['V',third?tr('第一人称','First person'):tr('跟随视角','Follow')],['M',tr('导览','Map')]);
+ $('controls').innerHTML=hints.map(([k,v])=>'<span><i class="key">'+k+'</i>'+v+'</span>').join('')
+}
+function mouseState(next){
+ lastMouse=null;
+ if(next===mouseMode)return;
+ const redraw=next==='free'||mouseMode==='free';
+ mouseMode=next;if(redraw)mouseHints()
+}
+function inTour(){return !tab&&!paused&&$('dialogue').hidden&&$('loading').hidden}
+function releaseMouse(){
+ mouseState('free');
+ if(document.pointerLockElement===canvas)document.exitPointerLock()
+}
+function lockFailed(){
+ if(mouseMode==='pending')mouseState(inTour()?'bounded':'free')
+}
+function captureMouse(){
+ if(!inTour()||mouseMode==='pending'||document.pointerLockElement===canvas)return;
+ if(!canvas.requestPointerLock){mouseState('bounded');return}
+ mouseState('pending');
+ try{canvas.requestPointerLock()?.catch(lockFailed)}catch{lockFailed()}
+}
+document.addEventListener('pointerlockerror',lockFailed);
+document.addEventListener('pointerlockchange',()=>{
+ if(document.pointerLockElement===canvas){
+   if(!inTour()||mouseMode==='free')releaseMouse();
+   else mouseState('locked')
+ }else if(mouseMode==='locked'){
+   mouseState('free');resetControls()
+ }
+});
+function turnHead(dx,dy,sensitivity=.0027){
+ player.a+=dx*sensitivity;
+ player.pitch=clamp(player.pitch-dy*sensitivity,-1.32,1.1)
+}
+document.addEventListener('mousemove',e=>{
+ if(document.pointerLockElement===canvas&&mouseMode==='locked'&&inTour()&&!route)turnHead(e.movementX,e.movementY)
+});
+canvas.addEventListener('pointerleave',()=>{lastMouse=null});
+canvas.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||(mouseMode!=='ready'&&mouseMode!=='bounded'))return;
+ if(!inTour()||route||document.pointerLockElement){lastMouse=null;return}
+ if(lastMouse)turnHead(e.clientX-lastMouse.x,e.clientY-lastMouse.y);
+ lastMouse={x:e.clientX,y:e.clientY}
+});
+function suspendInput(){resetControls();releaseMouse()}
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
- const k=e.code;if(k==='Escape'){if(tab)show();else if(!$('dialogue').hidden)closeSpeech();else route=null;return}
+ const k=e.code;if(k==='Escape'){if(tab)show();else if(!$('dialogue').hidden)closeSpeech();else {route=null;suspendInput()}return}
  if(k==='KeyM'&&!e.repeat){show(tab==='map'?'':'map');return}
  if(tab)return;
+ if(k==='Enter'&&desk()&&inTour()&&!e.repeat&&document.activeElement.tagName!=='BUTTON'){
+   e.preventDefault();route=null;captureMouse();return
+ }
  if(['KeyW','KeyS','KeyA','KeyD','KeyE','Space','ArrowDown','ArrowLeft','ArrowUp','ArrowRight','KeyV','ShiftLeft','ShiftRight'].includes(k)){
  e.preventDefault();armAudio();if(e.repeat)return;
+ if(desk()&&['KeyW','KeyA','KeyS','KeyD'].includes(k)&&mouseMode!=='bounded')captureMouse();
  if(k==='KeyE'||k==='Space')interact();else if(k==='KeyV')toggleView();else {keys.add(k);if(!k.startsWith('Shift'))route=null}
  }
 });
-window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',resetControls);
-document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(paused)resetControls()});
+window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',suspendInput);
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(paused)suspendInput()});
 document.addEventListener('pointerdown',armAudio,{passive:true});
-const canvas=$('view');
 canvas.addEventListener('pointerdown',e=>{
  if(!$('dialogue').hidden){closeSpeech();return}
- if(look||tab)return;look={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};canvas.setPointerCapture(e.pointerId)
+ if(look||tab)return;
+ if(e.pointerType==='mouse'){
+   if(e.button!==0)return;
+   if(document.pointerLockElement===canvas){if(mouseMode==='locked')interact()}
+   else {route=null;captureMouse()}
+   return
+ }
+ look={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};canvas.setPointerCapture(e.pointerId)
 });
 canvas.addEventListener('pointermove',e=>{
  if(e.pointerId!==look?.id)return;const dx=e.clientX-look.x,dy=e.clientY-look.y;look.d+=Math.abs(dx)+Math.abs(dy);look.x=e.clientX;look.y=e.clientY;
- const s=2.82/Math.min(794,Math.max(430,innerWidth));player.a+=dx*s;player.pitch=clamp(player.pitch-dy*s,-1.32,1.1);if(look.d>5){route=null;$('brief').hidden=true}
+ turnHead(dx,dy,2.82/Math.min(794,Math.max(430,innerWidth)));if(look.d>5){route=null;$('brief').hidden=true}
 });
 canvas.addEventListener('pointerup',e=>{if(look?.id!==e.pointerId)return;
  if(look.d<6&&near&&!route){
@@ -2040,7 +2111,7 @@ function ui(){
  $('action').hidden=!n;if(n){let name=tr(n.cn,n.en);if(n.door)name=(n.door.open?tr('关门','Close door'):(n.cn==='入口玻璃门'?tr('打开玻璃门','Open entrance'):tr('开门 · ','Open · ')+name));$('action').querySelector('b').textContent=name}
  }
  const title=locationName();if(title!==$('room').textContent)$('room').textContent=title;
- $('walkbar').hidden=!route||!!tab;$('aim').hidden=hero.g.visible;
+ $('walkbar').hidden=!route||!!tab;$('aim').hidden=desk()?mouseMode==='free'||!!route||!$('dialogue').hidden:hero.g.visible;
  if(elapsed>5)$('brief').hidden=true
 }
 function size(){
@@ -2116,7 +2187,7 @@ function endOrbit(){
 }
 const oldFog=scene.fog;
 function modelView(){
- route=null;show();tab='orbit';hero.g.visible=false;
+ route=null;show();tab='orbit';releaseMouse();hero.g.visible=false;
  setRoof(false);
  background.visible=false;
  slabs.visible=true;scene.fog=null;renderer.setClearColor(0xe7e5df);
