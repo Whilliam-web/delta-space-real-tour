@@ -4,9 +4,9 @@
 
 从电梯厅出发，打开玻璃门，经过前台后自由探索。点右上角地图可以选择目的地，或打开整层模型，旋转、缩放查看各个房间的位置。
 
-共享工位有五个直达视角。
+共享工位有九个直达视角。
 
-[共享工位全景](https://whilliam-web.github.io/delta-space-real-tour/?view=cowork) · [高背单人座](https://whilliam-web.github.io/delta-space-real-tour/?view=reading) · [蓝黄工位](https://whilliam-web.github.io/delta-space-real-tour/?view=ocean) · [绿色工位](https://whilliam-web.github.io/delta-space-real-tour/?view=green) · [打印和茶水](https://whilliam-web.github.io/delta-space-real-tour/?view=pantry)
+[共享工位全景](https://whilliam-web.github.io/delta-space-real-tour/?view=cowork) · [窗边三排](https://whilliam-web.github.io/delta-space-real-tour/?view=rows) · [蓝黄工位侧面](https://whilliam-web.github.io/delta-space-real-tour/?view=monitor) · [蓝黄转角桌](https://whilliam-web.github.io/delta-space-real-tour/?view=ocean) · [绿色工位](https://whilliam-web.github.io/delta-space-real-tour/?view=green) · [两座间距](https://whilliam-web.github.io/delta-space-real-tour/?view=pair) · [单人座斜视](https://whilliam-web.github.io/delta-space-real-tour/?view=lounge) · [单人座正面](https://whilliam-web.github.io/delta-space-real-tour/?view=reading) · [打印和茶水](https://whilliam-web.github.io/delta-space-real-tour/?view=pantry)
 
 小会议室有三个直达视角。
 
