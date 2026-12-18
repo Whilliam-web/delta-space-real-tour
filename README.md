@@ -4,6 +4,10 @@
 
 从电梯厅出发，打开玻璃门，经过前台后自由探索。点右上角地图可以选择目的地，或打开整层模型，旋转、缩放查看各个房间的位置。
 
+小会议室有三个直达视角。
+
+[茶桌与座椅](https://whilliam-web.github.io/delta-space-real-tour/?view=capital) · [办公区](https://whilliam-web.github.io/delta-space-real-tour/?view=capital-desk) · [走廊与门口](https://whilliam-web.github.io/delta-space-real-tour/?view=capital-door)
+
 | 操作 | 手机 | 电脑 |
 | --- | --- | --- |
 | 行走 | 左侧摇杆 | WASD |
