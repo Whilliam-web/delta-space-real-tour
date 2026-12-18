@@ -4,6 +4,10 @@
 
 从电梯厅出发，打开玻璃门，经过前台后自由探索。点右上角地图可以选择目的地，或打开整层模型，旋转、缩放查看各个房间的位置。
 
+从共享工位的展示墙右转，沿木饰面走到底，左手最后一扇门通向运营办公室。地图上的 07 和 10 至 13 可分别导航至东侧走廊的五个房间。
+
+[运营办公室门口](https://whilliam-web.github.io/delta-space-real-tour/?view=operations-door) · [运营办公室](https://whilliam-web.github.io/delta-space-real-tour/?view=operations) · [运营办公室窗边](https://whilliam-web.github.io/delta-space-real-tour/?view=ops-window) · [东侧走廊](https://whilliam-web.github.io/delta-space-real-tour/?view=east-hall) · [五人办公室](https://whilliam-web.github.io/delta-space-real-tour/?view=five) · [五人办公室转角桌](https://whilliam-web.github.io/delta-space-real-tour/?view=fifth) · [圆桌洽谈室](https://whilliam-web.github.io/delta-space-real-tour/?view=round) · [沿窗办公室](https://whilliam-web.github.io/delta-space-real-tour/?view=orange) · [转角办公室](https://whilliam-web.github.io/delta-space-real-tour/?view=corner) · [前台](https://whilliam-web.github.io/delta-space-real-tour/?view=front) · [前台圆桌](https://whilliam-web.github.io/delta-space-real-tour/?view=reception) · [入口植物墙](https://whilliam-web.github.io/delta-space-real-tour/?view=garden) · [运营办公室外木饰面](https://whilliam-web.github.io/delta-space-real-tour/?view=wood)
+
 共享工位有九个直达视角。
 
 [共享工位全景](https://whilliam-web.github.io/delta-space-real-tour/?view=cowork) · [窗边三排](https://whilliam-web.github.io/delta-space-real-tour/?view=rows) · [蓝黄工位侧面](https://whilliam-web.github.io/delta-space-real-tour/?view=monitor) · [蓝黄转角桌](https://whilliam-web.github.io/delta-space-real-tour/?view=ocean) · [绿色工位](https://whilliam-web.github.io/delta-space-real-tour/?view=green) · [两座间距](https://whilliam-web.github.io/delta-space-real-tour/?view=pair) · [单人座斜视](https://whilliam-web.github.io/delta-space-real-tour/?view=lounge) · [单人座正面](https://whilliam-web.github.io/delta-space-real-tour/?view=reading) · [打印和茶水](https://whilliam-web.github.io/delta-space-real-tour/?view=pantry)
