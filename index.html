@@ -1268,7 +1268,8 @@ bake(staticRoot,true);
 'use strict';
 // A visual context for the 13th floor. Twelve estimated 3.8 m storeys below
 // the interior datum. Exterior meshes have no navigation or physics bounds.
-const exterior=new T.Group();
+const exterior=new T.Group(),lowerStoreys=new T.Group(),upperStorey=new T.Group(),coreFace=new T.Group(),floorMarker=new T.Group();
+scene.add(lowerStoreys,upperStorey,coreFace,floorMarker);
 exterior.name='13F / Window scenery';scene.add(exterior);
 (function buildExterior(){
  const grade=-12*3.8,centreZ=8,span=224;
@@ -1390,9 +1391,12 @@ exterior.name='13F / Window scenery';scene.add(exterior);
  }
  // Main bar and return. The closed core below the wing is set back slightly
  // at the plinth so there are no coincident faces under the glass.
+ lowerStoreys.name='01–12F / Lower building';
+ lowerStoreys.position.y=grade;root=lowerStoreys;
  building(-1.175,-1.749,47.85,20.002,12,0,true);
  building(-15.5225,19.732,11.395,22.96,12,0,true);
  for(const [a,b,p,q] of footprint)box((a+b)/2,-grade-.078,(p+q)/2,b-a,.142,q-p,0x9da3a5);
+ root=campus;
  const towers=[
    [-58,-56,21,19,12,2],[-28,-56,20,16,9,1],[1,-61,24,16,6,2],[25,-54,17,19,9,1],
    [56,-53,23,17,14,1],[62,-16,17,23,9,2],[55,12,18,21,6,1],[58,36,20,17,12,2],
@@ -1470,7 +1474,7 @@ exterior.name='13F / Window scenery';scene.add(exterior);
      poly(c,'#36485b49',[[a,p],[b,p],[b+dx,p+dz],[b+dx,q+dz],[a+dx,q+dz],[a,q]]);
      slab(a-.48,p-.2,w+.96,d+.9,'#23374737')
    }
-   shadeBox(-1.175,-1.749,47.85,20,49);shadeBox(-15.52,19.73,11.395,22.96,49);
+   shadeBox(-1.175,-1.749,47.85,20,53.39);shadeBox(-15.52,19.73,11.395,22.96,53.39);
    for(const [x,z,w,d,n] of towers)shadeBox(x,z,w,d,n*3.55);
    function treeAt(x,z,r=1.84){
      const ht=r*(2.11+random()*.65),s=x+ht*.24,t=z+ht*.37;
@@ -1527,6 +1531,105 @@ exterior.name='13F / Window scenery';scene.add(exterior);
    }
  },{fog:true});
  flat(0,0,centreZ,span,span,pavement);
+ // Continue the surveyed footprint by one illustrative storey above 13F.
+ // y=0 is the 13F datum. No upper-floor plan or doorways are inferred.
+ const base14=3.99,top14=base14+3.8;
+ const edges=[
+   [-1.175,-11.75,47.85,PI],[22.75,-1.75,20,H],[6.4625,8.25,32.575,0],
+   [-9.825,19.731,22.962,H],[-15.5225,31.212,11.395,0],[-21.22,19.751,22.922,-H],
+   [-23.16,8.29,3.88,0],[-25.1,-1.73,20.04,-H]
+ ];
+ function strip(x,z,length,angle,height,depth,y,tone){
+   box(x,y,z,length,height,depth,tone,angle)
+ }
+ function framing(x,z,length,angle,y,h){
+   const n=Math.round(length/1.55);
+   for(let i=0;i<=n;i++){
+     const d=(i/n-.5)*length;
+     box(x+Math.cos(angle)*d,y,z-Math.sin(angle)*d,.069,h,.13,0xadb8bf,angle)
+   }
+ }
+ root=upperStorey;
+ upperStorey.name='14F / Exterior shell';
+ // Match the visible panes exactly to the 1.55 m mullion grid. The nearby
+ // return needs sharper glazing than the distant office blocks.
+ const glassSets=new Map();
+ function glazedRow(x,y,z,len,a,height){
+   const count=Math.round(len/1.55),w=len/count;
+   const tone=a===0?0xd3dfea:a===H?0xbccfda:0xfafcfd;
+   for(let from=0;from<count;from+=8){
+     const n=Math.min(count-from,8);
+     if(!glassSets.has(n)){
+       const sheet=canvasMat(n*192,448,(c,W,h)=>{
+         gradient(c,W,h,['#748e9f','#bacfdc','#99b5c9','#7b98ae','#6e8494']);
+         for(let i=0;i<n;i++){
+           const dx=i*192;
+           rect(c,i%3?'#20324413':'#ffffff0a',dx,0,192,h);
+           rect(c,'#344b5b99',dx,0,192,8);rect(c,'#d9e5eb99',dx,9,192,2);
+           rect(c,'#344d61a1',dx,106,192,6);rect(c,'#d6dee8',dx,112,192,2);
+           if(i===1||i===4||i===5){
+             const reach=[0,158,0,0,270,320,0,0][i];
+             rect(c,'#d9d7c957',dx,115,192,reach);
+             for(let row=116;row<115+reach;row+=6)rect(c,'#f5f0e424',dx,row,192,1);
+             rect(c,'#d2d5d4cb',dx,115+reach,192,3)
+           }
+           rect(c,'#263c5459',dx,0,7,h);rect(c,'#ddeaf04d',dx+7,0,2,h);rect(c,'#23354c87',dx+186,0,6,h)
+         }
+         for(let f=0;f<4;f++){
+           const dx=W*(.06+.27*f),top=193+f%2*75;
+           rect(c,'#435d751e',dx,top,W*.196,h-top);
+           for(let i=dx+6;i<dx+W*.194-12;i+=19)for(let j=top+10;j<h;j+=26)
+             rect(c,'#2846601f',i,j,13,19)
+         }
+         rect(c,'#36485985',0,h-48,W,48);rect(c,'#dbe3eab0',0,h-49,W,2)
+       });
+       sheet.name='Glazing / '+n;glassSets.set(n,sheet)
+     }
+     const off=(from+n/2)*w-len/2;
+     mesh(plane,x+Math.cos(a)*off,y,z-Math.sin(a)*off,w*n,height,1,tone,glassSets.get(n),a)
+   }
+ }
+ for(const [x,z,len,a] of edges){
+   glazedRow(x,base14+1.78,z,len,a,3.56);
+
+   framing(x,z,len,a,base14+1.77,3.5);
+   strip(x,z,len,a,.105,.145,base14+2.67,0x78909e);
+   strip(x,z,len+.13,a,.315,.29,base14+.075,0xc4cbd0);
+   strip(x,z,len+.13,a,.052,.302,base14+.232,0x7e8d98);
+   strip(x,z,len+.13,a,.585,.25,top14-.107,0xc4cbd0);
+   strip(x,z,len+.17,a,.07,.296,top14+.202,0xdde1df);
+ }
+ for(const [a,b,p,q] of footprint){
+   const x=(a+b)/2,z=(p+q)/2;
+   box(x,top14-.118,z,b-a,.235,q-p,0xb8bfc2);
+   for(let i=a+3.6;i<b-.1;i+=3.6)box(i,top14+.004,z,.033,.009,q-p,0xa6adb1);
+   for(let j=p+3.6;j<q-.1;j+=3.6)box(x,top14+.004,j,b-a,.009,.033,0xa6adb1)
+ }
+ bake(upperStorey);
+ // The back of the core faces the courtyard window in the return wing.
+ root=coreFace;
+ coreFace.name='13F / Courtyard cladding';
+ const coreWidth=24.955,coreX=2.6525;
+ glazedRow(coreX,1.794,8.34,coreWidth,0,3.59);
+ framing(coreX,8.34,coreWidth,0,1.793,3.586);
+ strip(coreX,8.34,coreWidth,0,.105,.145,2.681,0x78909e);
+ strip(coreX,8.34,coreWidth,0,.39,.134,3.702,0xa5afb5);
+ strip(coreX,8.34,coreWidth,0,.128,.173,.02,0xb5bec4);
+ bake(coreFace);
+ root=lowerStoreys;
+ for(const [x,z,len,a] of edges){
+   for(let i=1;i<=12;i++)strip(x,z,len,a,.17,.153,i*(-grade-.072)/12-.085,0xb9c3ca);
+   strip(x,z,len,a,.41,.19,.205,0x758492)
+ }
+ bake(lowerStoreys);
+ root=floorMarker;
+ // A display-only marker, excluded from the walking scene and GLB export.
+ for(const [x,z,len,a] of edges){
+   strip(x,z,len+.18,a,.235,.41,-.025,0xff971f);
+   strip(x,z,len+.18,a,.108,.414,3.845,0xffac3c)
+ }
+ bake(floorMarker);floorMarker.visible=false;
+
  root=saved;
  bake(campus);
  // Keep the distant sky in its own draw call for the cutaway and export.
@@ -1707,7 +1810,7 @@ function controls(){
  $('angle').textContent=tr('视野','Field of view')+'  '+$('fov').value+'°';
  $('reset').textContent=tr('回到入口','Back to the entrance');
  $('sheetTitle').textContent=tab==='map'?tr('13F 空间导览','13F · Floor guide'):tr('漫游设置','Settings');
- $('orbitView').textContent=tr('查看整层 3D 模型','View full 3D model');$('mapHelp').textContent=tr('蓝点是你。选地点自动带路，自己移动即可停下。','You are the blue dot. Pick a place to walk there. Move to cancel.');
+ $('orbitView').textContent=tr('查看 13 楼与整栋模型','View 13F & building');$('mapHelp').textContent=tr('蓝点是你。选地点自动带路，自己移动即可停下。','You are the blue dot. Pick a place to walk there. Move to cancel.');
  $('pins').replaceChildren();$('destList').replaceChildren();
  stops.forEach(([a,b,x,z],i)=>{
  const btn=document.createElement('button');btn.innerHTML='<b>0'+(i+1)+'</b>'+tr(a,b);btn.onclick=()=>go(i);$('destList').append(btn);
@@ -1948,8 +2051,11 @@ function size(){
 window.addEventListener('resize',size);size();controls();
 // The shared view link opens at a fixed, walkable window. The normal entrance
 // and Reset still use the lift lobby.
-if(new URLSearchParams(location.search).get('view')==='window'){
- Object.assign(player,{x:1.467,z:-11.435,a:-.055,pitch:-1.045});
+const sharedView=new URLSearchParams(location.search).get('view');
+if(sharedView==='window'||sharedView==='upper'){
+ Object.assign(player,sharedView==='window'
+   ?{x:1.467,z:-11.435,a:-.055,pitch:-1.045}
+   :{x:-10.193,z:12.371,a:.72,pitch:.451});
  raisedY=footY(player.x,player.z);$('brief').hidden=true
 }
 let last=0;
@@ -1981,17 +2087,21 @@ let roofShown=false;
 function setRoof(shown){
  roofShown=shown;
  for(const o of staticRoot.children)if(o.userData.roof)o.visible=shown;
- $('roofView').textContent=shown?tr('隐藏顶板','Hide roof'):tr('显示顶板','Show roof');
+ upperStorey.visible=lowerStoreys.visible=coreFace.visible=shown;
+ floorMarker.visible=shown&&tab==='orbit';
+ slabs.visible=!shown&&tab==='orbit';
+ $('roofView').textContent=shown?tr('只看 13F','13F plan'):tr('看整栋','Building');
+ $('orbitHelp').textContent=shown?tr('共 14 层  ·  橙线标出 13 楼','14 floors  ·  Orange marks 13F'):tr('拖动旋转  ·  双指或滚轮缩放','Drag to orbit  ·  Pinch or scroll to zoom');
  $('roofView').setAttribute('aria-pressed',String(shown));orbitDirty=true
 }
-$('roofView').onclick=()=>setRoof(!roofShown);
+$('roofView').onclick=()=>{setRoof(!roofShown);$('restoreView').onclick()};
 const activePointers=new Map();
 let separation=0,orbitDirty=true;
 function setScale(){
- const aspect=innerWidth/innerHeight,f=Math.max(28.57,30.54/aspect)/shellView.zoom;
+ const aspect=innerWidth/innerHeight,f=(roofShown?Math.max(42,34.5/aspect):Math.max(28.57,30.54/aspect))/shellView.zoom;
  overview.top=f;overview.bottom=-f;overview.left=-f*aspect;overview.right=f*aspect;overview.updateProjectionMatrix();
- const {theta,phi,x,z}=shellView;
- overview.position.set(x+77*Math.sin(theta)*Math.cos(phi),1+77*Math.sin(phi),z+77*Math.cos(theta)*Math.cos(phi));overview.lookAt(x,1,z)
+ const {theta,phi,x,z}=shellView,centreY=roofShown?-18.3:1;
+ overview.position.set(x+77*Math.sin(theta)*Math.cos(phi),centreY+77*Math.sin(phi),z+77*Math.cos(theta)*Math.cos(phi));overview.lookAt(x,centreY,z)
 }
 function drawOverview(){
  if(!orbitDirty)return;
@@ -1999,7 +2109,7 @@ function drawOverview(){
 }
 function endOrbit(){
  document.body.classList.remove('outside');
- setRoof(true);
+ setRoof(true);floorMarker.visible=false;
  background.visible=true;
  slabs.visible=false;scene.fog=oldFog;renderer.setClearColor(0xdae6f1);
  activePointers.clear();tab='';changed=true;$('orbitBar').hidden=true
@@ -2013,15 +2123,20 @@ function modelView(){
  document.body.classList.add('outside');
  $('orbitBar').hidden=false;
  $('exitView').textContent=tr('返回漫游','Back to tour');
- $('orbitHelp').textContent=tr('拖动旋转  ·  双指或滚轮缩放','Drag to orbit  ·  Pinch or scroll to zoom');
- $('restoreView').title=tr('重置俯视图','Reset view');
+ $('restoreView').title=tr('重置视图','Reset view');
  $('restoreView').onclick()
 }
 function scaleBy(f){shellView.zoom=clamp(shellView.zoom*f,.65,6);orbitDirty=true}
 $('exitView').onclick=()=>{endOrbit();show()};
-$('restoreView').onclick=()=>{Object.assign(shellView,{theta:-.164,phi:1.113,x:-1.22,z:9.75,zoom:1});orbitDirty=true};
+$('restoreView').onclick=()=>{Object.assign(shellView,roofShown?{theta:.52,phi:.302,x:-.96,z:9.55,zoom:1}:{theta:-.164,phi:1.113,x:-1.22,z:9.75,zoom:1});orbitDirty=true};
 $('plus').onclick=()=>scaleBy(1.29);$('minus').onclick=()=>scaleBy(1/1.29);
 $('orbitView').onclick=modelView;
+if(sharedView==='building'){
+ requestAnimationFrame(function showBuilding(){
+   if(!readyReflect||!$('loading').hidden){requestAnimationFrame(showBuilding);return}
+   modelView();$('roofView').click();drawOverview()
+ })
+}
 function gap(){let [a,b]=activePointers.values();return b?Math.hypot(a.x-b.x,a.y-b.y):0}
 canvas.addEventListener('pointerdown',e=>{
  if(tab!=='orbit')return;
