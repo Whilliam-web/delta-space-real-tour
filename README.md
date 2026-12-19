@@ -6,7 +6,7 @@
 
 从路演厅穿过植物墙之间的入口，可以沿走廊走到窗边休闲区和六间办公室。导览 14 至 19 对应前段房间、茶水间和窗边休闲区，20 至 25 对应后段三对办公室。
 
-[路演厅后入口](https://whilliam-web.github.io/delta-space-real-tour/?view=wing) · [长桌会议室](https://whilliam-web.github.io/delta-space-real-tour/?view=briefing) · [茶歇区](https://whilliam-web.github.io/delta-space-real-tour/?view=social) · [窗边软座](https://whilliam-web.github.io/delta-space-real-tour/?view=sofas) · [茶水间](https://whilliam-web.github.io/delta-space-real-tour/?view=pantry-west) · [办公长廊](https://whilliam-web.github.io/delta-space-real-tour/?view=west-hall) · [尽头木门](https://whilliam-web.github.io/delta-space-real-tour/?view=west-end)
+[路演厅后入口](https://whilliam-web.github.io/delta-space-real-tour/?view=wing) · [长桌会议室](https://whilliam-web.github.io/delta-space-real-tour/?view=briefing) · [茶水间旁六人洽谈室](https://whilliam-web.github.io/delta-space-real-tour/?view=meeting-west) · [茶歇区](https://whilliam-web.github.io/delta-space-real-tour/?view=social) · [窗边软座](https://whilliam-web.github.io/delta-space-real-tour/?view=sofas) · [茶水间](https://whilliam-web.github.io/delta-space-real-tour/?view=pantry-west) · [办公长廊](https://whilliam-web.github.io/delta-space-real-tour/?view=west-hall) · [尽头木门](https://whilliam-web.github.io/delta-space-real-tour/?view=west-end)
 
 [左一](https://whilliam-web.github.io/delta-space-real-tour/?view=west-l1) · [右一](https://whilliam-web.github.io/delta-space-real-tour/?view=west-r1) · [左二](https://whilliam-web.github.io/delta-space-real-tour/?view=west-l2) · [右二](https://whilliam-web.github.io/delta-space-real-tour/?view=west-r2) · [左三（参考布局）](https://whilliam-web.github.io/delta-space-real-tour/?view=west-l3) · [右三](https://whilliam-web.github.io/delta-space-real-tour/?view=west-r3)
 
