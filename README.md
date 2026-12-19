@@ -6,9 +6,11 @@
 
 从路演厅穿过植物墙之间的入口，可以沿走廊走到窗边休闲区和六间办公室。导览 14 至 19 对应前段房间、茶水间和窗边休闲区，20 至 25 对应后段三对办公室。
 
-[路演厅后入口](https://whilliam-web.github.io/delta-space-real-tour/?view=wing) · [长桌会议室](https://whilliam-web.github.io/delta-space-real-tour/?view=briefing) · [茶水间旁六人洽谈室](https://whilliam-web.github.io/delta-space-real-tour/?view=meeting-west) · [茶歇区](https://whilliam-web.github.io/delta-space-real-tour/?view=social) · [窗边软座](https://whilliam-web.github.io/delta-space-real-tour/?view=sofas) · [茶水间](https://whilliam-web.github.io/delta-space-real-tour/?view=pantry-west) · [办公长廊](https://whilliam-web.github.io/delta-space-real-tour/?view=west-hall) · [尽头木门](https://whilliam-web.github.io/delta-space-real-tour/?view=west-end)
+[路演厅后入口](https://whilliam-web.github.io/delta-space-real-tour/?view=wing) · [长桌会议室](https://whilliam-web.github.io/delta-space-real-tour/?view=briefing) · [茶水间旁六人洽谈室](https://whilliam-web.github.io/delta-space-real-tour/?view=meeting-west) · [从茶水间看全景](https://whilliam-web.github.io/delta-space-real-tour/?view=social) · [白板与高低桌](https://whilliam-web.github.io/delta-space-real-tour/?view=boards) · [窗边组合沙发](https://whilliam-web.github.io/delta-space-real-tour/?view=sofas) · [沙发与支撑柱间距](https://whilliam-web.github.io/delta-space-real-tour/?view=sofa-side) · [茶水间](https://whilliam-web.github.io/delta-space-real-tour/?view=pantry-west) · [办公长廊](https://whilliam-web.github.io/delta-space-real-tour/?view=west-hall) · [尽头木门](https://whilliam-web.github.io/delta-space-real-tour/?view=west-end)
 
 [左一](https://whilliam-web.github.io/delta-space-real-tour/?view=west-l1) · [右一](https://whilliam-web.github.io/delta-space-real-tour/?view=west-r1) · [左二](https://whilliam-web.github.io/delta-space-real-tour/?view=west-l2) · [右二](https://whilliam-web.github.io/delta-space-real-tour/?view=west-r2) · [左三（参考布局）](https://whilliam-web.github.io/delta-space-real-tour/?view=west-l3) · [右三](https://whilliam-web.github.io/delta-space-real-tour/?view=west-r3)
+
+地图 05 可到白板前的高低桌，19 可到窗边沙发。高桌配四把木高椅，低桌配长凳和两只圆凳。沙发末端与支撑柱之间预留了通道。
 
 从共享工位的展示墙右转，沿木饰面走到底，左手最后一扇门通向运营办公室。地图上的 07 和 10 至 13 可分别导航至东侧走廊的五个房间。
 
