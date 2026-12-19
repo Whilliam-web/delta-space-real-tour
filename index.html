@@ -50,7 +50,9 @@ nav,#place,.glass,#action{display:flex;align-items:center}nav{gap:12px;pointer-e
 #destList{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
 #destList button,.option{border:1px solid #d5cbbf;background:white;justify-content:flex-start;padding:8px 9px;border-radius:10px;font-size:14px}
 #destList b{color:#9f4a15}.option{width:100%;padding:12px 14px;margin-top:8px;justify-content:space-between}
-#rangeBox{display:flex;gap:10px;align-items:center;padding:8px 2px}#fov{flex:1;accent-color:#d78632;min-width:85px}
+.rangeRow{display:grid;grid-template-columns:min(9.5em,35%) minmax(0,1fr) 5ch;gap:10px;align-items:center;padding:5px 2px}
+.rangeRow input{width:100%;margin:0;height:28px;accent-color:#d78632;touch-action:pan-y}
+.rangeRow span{text-align:right;font-variant-numeric:tabular-nums}
 #guideText{font-size:14px;line-height:1.76;font-weight:500;margin:15px 0}
 @media (pointer:coarse),(max-width:740px){:root{--o:max(13px,env(safe-area-inset-left));--t:max(14px,env(safe-area-inset-top));--b:max(16px,env(safe-area-inset-bottom));--r:max(13px,env(safe-area-inset-right))}
 #controls{display:none}#cameraToggle,#brief{display:flex}#stick{display:grid}nav{gap:8px}.icon{width:39px;height:39px;border-radius:11px;padding:7px}#place{min-height:39px;border-radius:11px;gap:6px;padding:6px 8px;max-width:54vw}#place svg{width:21px;height:21px}#place b{font-size:14px}#room{font-size:13px;padding-left:7px}
@@ -171,7 +173,16 @@ body.outside>*:not(#view):not(#orbitBar){display:none!important}
 <div id="pins"></div><div id="you"></div>
 </div><div id="destList"></div></div>
 <div id="menuBox"><div id="guideText"></div>
-<label id="rangeBox"><span id="angle"></span><input type="range" id="fov" min="52" max="87" value="60"></label>
+<div class="rangeRow" id="rangeBox">
+<label id="angle" for="fov"></label>
+<input type="range" id="fov" min="52" max="87" value="60">
+<span id="angleValue" aria-hidden="true"></span>
+</div>
+<div class="rangeRow" id="mouseRow" hidden>
+<label id="lookLabel" for="mouseLook"></label>
+<input type="range" id="mouseLook" min="25" max="150" step="5" value="70" autocomplete="off">
+<span id="lookValue" aria-hidden="true"></span>
+</div>
 <button class="option" id="mode"></button>
 <button class="option" id="lang"></button>
 <button class="option" id="reset"></button>
@@ -3452,6 +3463,25 @@ function renderTour(){
 const player={x:0,z:4.716,a:0,pitch:-.059},hero=createWalker(),radius=.195,keys=new Set(),joy={x:0,y:0},stick=$('stick');
 let en=false,loud=true,ac,third=false,near=null,tab='',route=null,phase=0,strength=0,paused=false,elapsed=0,changed=true,turn=PI,eyeHeight=1.59,yawCam=0;
 try{en=localStorage.getItem('ds-lang')==='en';loud=localStorage.getItem('ds-audio')!=='off'}catch{}
+// 100% is the original mouse response in radians per unit of pointer motion.
+const mouseLook=$('mouseLook');
+try{
+ const saved=Number(localStorage.getItem('ds-mouse-look'));
+ if(saved>=Number(mouseLook.min)&&saved<=Number(mouseLook.max))mouseLook.valueAsNumber=saved
+}catch{}
+function updateRange(input,output,unit){
+ const value=input.value+unit;
+ output.textContent=value;
+ input.setAttribute('aria-valuetext',value)
+}
+let mouseSpeed;
+function updateMouseLook(){
+ mouseSpeed=.0027*mouseLook.valueAsNumber/100;
+ updateRange(mouseLook,$('lookValue'),'%')
+}
+updateMouseLook();
+mouseLook.oninput=updateMouseLook;
+mouseLook.onchange=()=>{try{localStorage.setItem('ds-mouse-look',mouseLook.value)}catch{}};
 function tr(a,b){return en?b:a}
 const desk=()=>matchMedia('(pointer:fine)').matches||!matchMedia('(pointer:coarse),(max-width:740px)').matches;
 function armAudio(){
@@ -3537,7 +3567,10 @@ function controls(){
  mouseHints();
  $('lang').textContent=en?'中文':'English';$('mode').textContent=camName+'   ·   V';
  $('guideText').textContent=desk()?tr('移动鼠标环顾，按 WASD 行走，按住 Shift 快走。按行走键、Enter 或单击画面可锁定鼠标，连续转身。按 Esc 释放鼠标。靠近门或物件时按 E 互动，锁定后也可单击左键。按 M 打开导览，按 V 切换视角。','Move the mouse to look around. Walk with WASD, hold Shift for speed. Walk, press Enter or click the scene to lock the cursor for continuous turning. Esc releases it. Press E to interact or left-click while locked. M opens the map. V switches views.'):tr('左手按住摇杆行走，右手在画面上滑动转头。靠近门或物件时点互动按钮。点相机切换视角。','Walk with the left stick. Swipe to look. Tap the action to interact. Tap the camera to switch views.');
- $('angle').textContent=tr('视野','Field of view')+'  '+$('fov').value+'°';
+ $('angle').textContent=tr('视野','Field of view');
+ updateRange($('fov'),$('angleValue'),'°');
+ $('mouseRow').hidden=!desk()&&!matchMedia('(any-pointer:fine)').matches;
+ $('lookLabel').textContent=tr('鼠标灵敏度','Mouse sensitivity');
  $('reset').textContent=tr('回到入口','Back to the entrance');
  $('sheetTitle').textContent=tab==='map'?tr('13F 空间导览','13F · Floor guide'):tr('漫游设置','Settings');
  $('orbitView').textContent=tr('查看 13 楼与整栋模型','View 13F & building');$('mapHelp').textContent=tr('蓝点是你。选地点自动带路，自己移动即可停下。','You are the blue dot. Pick a place to walk there. Move to cancel.');
@@ -3555,6 +3588,8 @@ function controls(){
 }
 function show(where=''){
  if(tab==='orbit')endOrbit();
+ // A hidden close button can retain focus until the next paint and swallow Enter.
+ if(!where&&$('dim').contains(document.activeElement))document.activeElement.blur();
  tab=where;resetControls();if(tab)releaseMouse();$('dim').hidden=!tab;$('menuBox').hidden=tab!=='menu';$('mapBox').hidden=tab!=='map';$('dialogue').hidden=true;$('brief').hidden=true;
  controls();if(tab){$('sheet').scrollTop=0;$('close').focus({preventScroll:true})}
 }
@@ -3644,7 +3679,7 @@ document.addEventListener('pointerlockchange',()=>{
    mouseState('free');resetControls()
  }
 });
-function turnHead(dx,dy,sensitivity=.0027){
+function turnHead(dx,dy,sensitivity=mouseSpeed){
  player.a+=dx*sensitivity;
  player.pitch=clamp(player.pitch-dy*sensitivity,-1.32,1.1)
 }
