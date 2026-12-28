@@ -477,7 +477,8 @@ function noise(c,w,h,density=.12){for(let i=0;i<w*h*density;i++){c.fillStyle=rnd
 function poly(c,col,pts){c.fillStyle=col;c.beginPath();pts.forEach(([x,y],i)=>i===0?c.moveTo(x,y):c.lineTo(x,y));c.closePath();c.fill()}
 // Original DELTA SPACE mark in its 425 x 121 design grid.
 // Keep single-line signs, stacked glass lettering and full lockups distinct.
-const dsMarks=["M2.47362 94.4597C2.39896 96.7364 2.63989 98.9877 3.1645 101.159C5.52094 110.912 13.6008 119.051 24.5108 120.621C25.76 120.8 27.0464 120.894 28.3655 120.894H38.0371H55.3781H55.6005C56.06 120.84 56.4162 120.453 56.4162 119.984C56.4162 119.521 56.069 119.138 55.6181 119.076C55.5389 119.075 55.4596 119.074 55.3805 119.073C51.5928 119.028 47.8631 118.744 44.206 118.237C43.124 118.087 42.0483 117.917 40.9794 117.728C33.3773 116.385 26.1157 114.069 19.3306 110.917C17.8781 110.242 16.4473 109.528 15.0398 108.778C9.4725 105.445 5.04541 100.437 2.47362 94.4597Z", "M64.2194 0C61.0456 0 57.9904 0.50252 55.1308 1.43152C47.7323 3.8351 41.6428 9.09347 38.1945 15.8893C37.7811 16.8564 37.3581 17.8185 36.9257 18.7755C34.1588 24.8995 31.0062 30.8156 27.4984 36.4938C25.6544 39.4787 23.7123 42.3979 21.6764 45.2469C17.8955 50.538 13.7914 55.5871 9.39251 60.3661C8.69849 61.1201 7.99716 61.8674 7.28857 62.6078C2.73983 67.9617 0 74.8692 0 82.4097C0 86.6859 0.88113 90.7585 2.47362 94.4597C2.60481 90.4586 3.71069 86.3792 5.96453 82.5184L23.4552 52.556L26.4921 47.3537L32.7727 36.5947L35.3247 32.2229L41.8077 21.1172H41.8034C49.4139 8.0804 65.7495 5.00842 77.472 11.9013C78.1241 12.2847 78.762 12.699 79.3832 13.1442C84.2238 16.3729 88.7555 20.0198 92.9256 24.0326C104.98 35.6325 114.011 50.2895 118.74 66.7379C113.062 44.5528 101.36 24.7412 85.4573 9.10509C84.82 8.47851 84.176 7.85863 83.5253 7.24557C78.3883 2.73755 71.6271 0 64.2194 0Z", "M124.869 102.562L124.863 102.584L124.851 102.621C124.855 102.607 124.859 102.594 124.864 102.58C124.865 102.574 124.867 102.568 124.869 102.562Z", "M124.972 102.213C125.004 102.05 125.021 101.881 125.021 101.708C125.021 100.327 123.94 99.1964 122.569 99.0986C122.506 99.0941 122.441 99.0918 122.376 99.0918C122.34 99.0918 122.303 99.0926 122.267 99.094C121.256 99.1347 120.391 99.7367 119.983 100.593C119.95 100.672 119.918 100.75 119.885 100.828C116.011 110.001 108.023 117.05 98.2021 119.721C98.1338 119.739 98.0654 119.758 97.9969 119.776C97.7966 119.871 97.6582 120.073 97.6582 120.307C97.6582 120.628 97.9185 120.89 98.2418 120.895H98.2645H100.049C108.912 120.895 116.295 116.672 120.882 110.482C121.299 109.918 121.694 109.339 122.064 108.745C123.243 106.852 124.177 104.81 124.835 102.675C124.894 102.527 124.94 102.373 124.972 102.213Z", "M73.4709 33.4512H105.667C107.844 33.4512 109.609 35.2162 109.609 37.3935V55.1342C109.609 57.3116 107.844 59.0766 105.667 59.0766H73.4709H70.1855V55.7913L70.1855 36.7365V33.4512H73.4709ZM105.01 36.7365C105.736 36.7365 106.324 37.3248 106.324 38.0506V54.4772C106.324 55.2029 105.736 55.7913 105.01 55.7913H73.4709V36.7365L105.01 36.7365Z", "M188.459 33.4512H153.635C151.094 33.4512 149.035 35.5104 149.035 38.0506V44.6212V47.9065L149.035 55.1342C149.035 57.3115 150.8 59.0766 152.978 59.0766H188.459V55.7913H153.635C152.909 55.7913 152.321 55.2029 152.321 54.4772L152.321 49.2207C152.321 48.4949 152.909 47.9065 153.635 47.9065H188.459V44.6212H153.635C152.909 44.6212 152.321 44.0329 152.321 43.3071L152.321 38.0506C152.321 37.3248 152.909 36.7365 153.635 36.7365H188.459V33.4512Z", "M232.48 55.7913C231.755 55.7913 231.166 55.2029 231.166 54.4772V33.4512H227.881L227.881 55.1342C227.881 57.3116 229.646 59.0766 231.823 59.0766H267.14V55.7913L232.48 55.7913Z", "M346.152 33.4512H306.729V36.7365H323.484C324.209 36.7365 324.798 37.3248 324.798 38.0506L324.798 59.0766H328.083V38.0506C328.083 37.3248 328.671 36.7365 329.397 36.7365H346.152V33.4512Z", "M385.576 59.0407L385.629 59.0766H389.525L404.164 37.5472C404.685 36.7802 405.816 36.7802 406.337 37.5472L420.977 59.0766H424.872L424.925 59.0407L408.698 35.1768C407.964 34.0973 406.744 33.4512 405.438 33.4512H405.063C403.758 33.4512 402.537 34.0973 401.803 35.1768L385.576 59.0407Z", "M227.881 104.048L227.934 104.084H231.829L246.469 82.555C246.99 81.788 248.12 81.788 248.642 82.555L263.281 104.084H267.177L267.23 104.048L251.003 80.1846C250.269 79.1051 249.048 78.459 247.743 78.459H247.368C246.062 78.459 244.841 79.1051 244.107 80.1846L227.881 104.048Z", "M109.609 78.459H74.1279C71.9506 78.459 70.1855 80.224 70.1855 82.4014V88.972C70.1855 91.1493 71.9506 92.9144 74.1279 92.9144H105.01C105.736 92.9144 106.324 93.5027 106.324 94.2285V99.485C106.324 100.211 105.736 100.799 105.01 100.799H70.1855V104.084H105.667C107.844 104.084 109.609 102.319 109.609 100.142V93.5714C109.609 91.3941 107.844 89.629 105.667 89.629H74.785C74.0592 89.629 73.4709 89.0407 73.4709 88.3149L73.4709 83.0584C73.4709 82.3327 74.0592 81.7443 74.785 81.7443H109.609V78.459Z", "M389.464 78.4587C391.417 78.4587 393.093 79.8795 393.406 81.7441H385.576C385.889 79.8795 387.51 78.4587 389.464 78.4587Z", "M421.112 78.457C423.066 78.457 424.687 79.8778 425 81.7423L417.279 81.7441C417.592 79.8795 419.159 78.457 421.112 78.457Z", "M389.464 78.4587L421.167 78.457V81.7423L389.464 81.7441V78.4587Z", "M389.464 89.6326C391.417 89.6326 393.093 91.0534 393.406 92.9179H385.576C385.889 91.0534 387.51 89.6326 389.464 89.6326Z", "M421.112 89.6309C423.066 89.6309 424.687 91.0516 425 92.9162L417.279 92.9179C417.592 91.0534 419.159 89.6309 421.112 89.6309Z", "M389.464 89.6326L421.167 89.6309V92.9162L389.464 92.9179V89.6326Z", "M389.464 100.802C391.417 100.802 393.093 102.223 393.406 104.088H385.576C385.889 102.223 387.51 100.802 389.464 100.802Z", "M421.112 100.801C423.066 100.801 424.687 102.222 425 104.086L417.279 104.088C417.592 102.223 419.159 100.801 421.112 100.801Z", "M389.464 100.802L421.167 100.801V104.086L389.464 104.088V100.802Z", "M346.152 78.459H310.671C308.494 78.459 306.729 80.224 306.729 82.4014V100.142C306.729 102.319 308.494 104.084 310.671 104.084H346.152V100.799H311.328C310.602 100.799 310.014 100.211 310.014 99.485L310.014 83.0584C310.014 82.3327 310.602 81.7443 311.328 81.7443H346.152V78.459Z", "M149.035 78.2949H184.517C186.694 78.2949 188.459 80.06 188.459 82.2373V88.9722C188.459 91.1495 186.694 92.9146 184.517 92.9146H152.485L152.485 104.085H149.035V89.465H183.695C184.421 89.465 185.009 88.8766 185.009 88.1509V83.0586C185.009 82.3329 184.421 81.7445 183.695 81.7445H149.035V78.2949Z"].map(d=>new Path2D(d));
+const dsSource=["M2.47362 94.4597C2.39896 96.7364 2.63989 98.9877 3.1645 101.159C5.52094 110.912 13.6008 119.051 24.5108 120.621C25.76 120.8 27.0464 120.894 28.3655 120.894H38.0371H55.3781H55.6005C56.06 120.84 56.4162 120.453 56.4162 119.984C56.4162 119.521 56.069 119.138 55.6181 119.076C55.5389 119.075 55.4596 119.074 55.3805 119.073C51.5928 119.028 47.8631 118.744 44.206 118.237C43.124 118.087 42.0483 117.917 40.9794 117.728C33.3773 116.385 26.1157 114.069 19.3306 110.917C17.8781 110.242 16.4473 109.528 15.0398 108.778C9.4725 105.445 5.04541 100.437 2.47362 94.4597Z", "M64.2194 0C61.0456 0 57.9904 0.50252 55.1308 1.43152C47.7323 3.8351 41.6428 9.09347 38.1945 15.8893C37.7811 16.8564 37.3581 17.8185 36.9257 18.7755C34.1588 24.8995 31.0062 30.8156 27.4984 36.4938C25.6544 39.4787 23.7123 42.3979 21.6764 45.2469C17.8955 50.538 13.7914 55.5871 9.39251 60.3661C8.69849 61.1201 7.99716 61.8674 7.28857 62.6078C2.73983 67.9617 0 74.8692 0 82.4097C0 86.6859 0.88113 90.7585 2.47362 94.4597C2.60481 90.4586 3.71069 86.3792 5.96453 82.5184L23.4552 52.556L26.4921 47.3537L32.7727 36.5947L35.3247 32.2229L41.8077 21.1172H41.8034C49.4139 8.0804 65.7495 5.00842 77.472 11.9013C78.1241 12.2847 78.762 12.699 79.3832 13.1442C84.2238 16.3729 88.7555 20.0198 92.9256 24.0326C104.98 35.6325 114.011 50.2895 118.74 66.7379C113.062 44.5528 101.36 24.7412 85.4573 9.10509C84.82 8.47851 84.176 7.85863 83.5253 7.24557C78.3883 2.73755 71.6271 0 64.2194 0Z", "M124.869 102.562L124.863 102.584L124.851 102.621C124.855 102.607 124.859 102.594 124.864 102.58C124.865 102.574 124.867 102.568 124.869 102.562Z", "M124.972 102.213C125.004 102.05 125.021 101.881 125.021 101.708C125.021 100.327 123.94 99.1964 122.569 99.0986C122.506 99.0941 122.441 99.0918 122.376 99.0918C122.34 99.0918 122.303 99.0926 122.267 99.094C121.256 99.1347 120.391 99.7367 119.983 100.593C119.95 100.672 119.918 100.75 119.885 100.828C116.011 110.001 108.023 117.05 98.2021 119.721C98.1338 119.739 98.0654 119.758 97.9969 119.776C97.7966 119.871 97.6582 120.073 97.6582 120.307C97.6582 120.628 97.9185 120.89 98.2418 120.895H98.2645H100.049C108.912 120.895 116.295 116.672 120.882 110.482C121.299 109.918 121.694 109.339 122.064 108.745C123.243 106.852 124.177 104.81 124.835 102.675C124.894 102.527 124.94 102.373 124.972 102.213Z", "M73.4709 33.4512H105.667C107.844 33.4512 109.609 35.2162 109.609 37.3935V55.1342C109.609 57.3116 107.844 59.0766 105.667 59.0766H73.4709H70.1855V55.7913L70.1855 36.7365V33.4512H73.4709ZM105.01 36.7365C105.736 36.7365 106.324 37.3248 106.324 38.0506V54.4772C106.324 55.2029 105.736 55.7913 105.01 55.7913H73.4709V36.7365L105.01 36.7365Z", "M188.459 33.4512H153.635C151.094 33.4512 149.035 35.5104 149.035 38.0506V44.6212V47.9065L149.035 55.1342C149.035 57.3115 150.8 59.0766 152.978 59.0766H188.459V55.7913H153.635C152.909 55.7913 152.321 55.2029 152.321 54.4772L152.321 49.2207C152.321 48.4949 152.909 47.9065 153.635 47.9065H188.459V44.6212H153.635C152.909 44.6212 152.321 44.0329 152.321 43.3071L152.321 38.0506C152.321 37.3248 152.909 36.7365 153.635 36.7365H188.459V33.4512Z", "M232.48 55.7913C231.755 55.7913 231.166 55.2029 231.166 54.4772V33.4512H227.881L227.881 55.1342C227.881 57.3116 229.646 59.0766 231.823 59.0766H267.14V55.7913L232.48 55.7913Z", "M346.152 33.4512H306.729V36.7365H323.484C324.209 36.7365 324.798 37.3248 324.798 38.0506L324.798 59.0766H328.083V38.0506C328.083 37.3248 328.671 36.7365 329.397 36.7365H346.152V33.4512Z", "M385.576 59.0407L385.629 59.0766H389.525L404.164 37.5472C404.685 36.7802 405.816 36.7802 406.337 37.5472L420.977 59.0766H424.872L424.925 59.0407L408.698 35.1768C407.964 34.0973 406.744 33.4512 405.438 33.4512H405.063C403.758 33.4512 402.537 34.0973 401.803 35.1768L385.576 59.0407Z", "M227.881 104.048L227.934 104.084H231.829L246.469 82.555C246.99 81.788 248.12 81.788 248.642 82.555L263.281 104.084H267.177L267.23 104.048L251.003 80.1846C250.269 79.1051 249.048 78.459 247.743 78.459H247.368C246.062 78.459 244.841 79.1051 244.107 80.1846L227.881 104.048Z", "M109.609 78.459H74.1279C71.9506 78.459 70.1855 80.224 70.1855 82.4014V88.972C70.1855 91.1493 71.9506 92.9144 74.1279 92.9144H105.01C105.736 92.9144 106.324 93.5027 106.324 94.2285V99.485C106.324 100.211 105.736 100.799 105.01 100.799H70.1855V104.084H105.667C107.844 104.084 109.609 102.319 109.609 100.142V93.5714C109.609 91.3941 107.844 89.629 105.667 89.629H74.785C74.0592 89.629 73.4709 89.0407 73.4709 88.3149L73.4709 83.0584C73.4709 82.3327 74.0592 81.7443 74.785 81.7443H109.609V78.459Z", "M389.464 78.4587C391.417 78.4587 393.093 79.8795 393.406 81.7441H385.576C385.889 79.8795 387.51 78.4587 389.464 78.4587Z", "M421.112 78.457C423.066 78.457 424.687 79.8778 425 81.7423L417.279 81.7441C417.592 79.8795 419.159 78.457 421.112 78.457Z", "M389.464 78.4587L421.167 78.457V81.7423L389.464 81.7441V78.4587Z", "M389.464 89.6326C391.417 89.6326 393.093 91.0534 393.406 92.9179H385.576C385.889 91.0534 387.51 89.6326 389.464 89.6326Z", "M421.112 89.6309C423.066 89.6309 424.687 91.0516 425 92.9162L417.279 92.9179C417.592 91.0534 419.159 89.6309 421.112 89.6309Z", "M389.464 89.6326L421.167 89.6309V92.9162L389.464 92.9179V89.6326Z", "M389.464 100.802C391.417 100.802 393.093 102.223 393.406 104.088H385.576C385.889 102.223 387.51 100.802 389.464 100.802Z", "M421.112 100.801C423.066 100.801 424.687 102.222 425 104.086L417.279 104.088C417.592 102.223 419.159 100.801 421.112 100.801Z", "M389.464 100.802L421.167 100.801V104.086L389.464 104.088V100.802Z", "M346.152 78.459H310.671C308.494 78.459 306.729 80.224 306.729 82.4014V100.142C306.729 102.319 308.494 104.084 310.671 104.084H346.152V100.799H311.328C310.602 100.799 310.014 100.211 310.014 99.485L310.014 83.0584C310.014 82.3327 310.602 81.7443 311.328 81.7443H346.152V78.459Z", "M149.035 78.2949H184.517C186.694 78.2949 188.459 80.06 188.459 82.2373V88.9722C188.459 91.1495 186.694 92.9146 184.517 92.9146H152.485L152.485 104.085H149.035V89.465H183.695C184.421 89.465 185.009 88.8766 185.009 88.1509V83.0586C185.009 82.3329 184.421 81.7445 183.695 81.7445H149.035V78.2949Z"];
+const dsMarks=dsSource.map(d=>new Path2D(d));
 function drawMarkPaths(c,start,end,fill){
  c.fillStyle=fill;
  // Keep the thin print legible on the two small textile decals at walking distance.
@@ -488,12 +489,16 @@ function drawMarkPaths(c,start,end,fill){
    if(onFabric)c.stroke(dsMarks[j])
  }
 }
-function dsEmblem(c,cx,cy,w){
- c.save();c.translate(cx,cy);c.scale(w/125,w/125);c.translate(-62.5,-60.5);
+function markInks(c){
  const blue=c.createLinearGradient(97.586,94.1075,17.34,45.65);
  blue.addColorStop(.37019,'#073884');blue.addColorStop(1,'#2362c4');
  const red=c.createLinearGradient(123.647,99.34,96.63,119.1);
  red.addColorStop(0,'#fe6101');red.addColorStop(1,'#ee4e52');
+ return [blue,red]
+}
+function dsEmblem(c,cx,cy,w){
+ c.save();c.translate(cx,cy);c.scale(w/125,w/125);c.translate(-62.5,-60.5);
+ const [blue,red]=markInks(c);
  drawMarkPaths(c,0,2,blue);drawMarkPaths(c,2,4,red);c.restore()
 }
 function lockup(c,x,y,w,color='#fff'){
@@ -512,6 +517,52 @@ function logo(c,x,y,w,str='DELTA SPACE',color='#fff'){
  }
  c.restore()
 }
+// 425 x 121 original artwork. Use the same paths for the faces and the
+// letter returns. Only the D has a counter, the second loop in that path.
+function signProfile(source){
+ const parts=source.match(/[MLHVZC]|-?(?:\d+\.)?\d+/g);
+ let i=0,u=0,v=0,outer,path;
+ const take=()=>Number(parts[i++]);
+ while(i<parts.length){
+   switch(parts[i++]){
+    case 'M':
+     if(!outer)path=outer=new T.Shape();
+     else{path=new T.Path();outer.holes.push(path)}
+     path.moveTo(u=take(),-(v=take()));break;
+    case 'L':path.lineTo(u=take(),-(v=take()));break;
+    case 'H':path.lineTo(u=take(),-v);break;
+    case 'V':path.lineTo(u,-(v=take()));break;
+    case 'C':path.bezierCurveTo(take(),-take(),take(),-take(),u=take(),-(v=take()));break;
+    case 'Z':path.closePath();break;
+    default:throw Error('Unknown sign command')
+   }
+ }
+ return outer
+}
+function raisedLogo(x,y,z,width,depth,onGreen=false){
+ const k=width/425;
+ for(const [lo,hi,fill,edge] of [[0,2,0,'#19315c'],[2,4,1,'#993631'],[4,22,onGreen?'#fffdf4':'#242533',onGreen?'#a4a79c':'#151620']]){
+  const g=cache('brand/'+lo,()=>{
+    const shape=new T.ExtrudeGeometry(dsSource.slice(lo,hi).map(signProfile),{depth:1,curveSegments:8,bevelEnabled:false});
+    // Map the standing edges to a strip of satin finish, leaving the original
+    // blue and orange gradients in design coordinates on the front faces.
+    const {position,normal,uv}=shape.attributes;
+    for(let j=0;j<uv.count;j++){
+      const face=normal.getZ(j)>.98;
+      uv.setXY(j,face?position.getX(j)/128:.5,face?1+position.getY(j)/160:.07)
+    }
+    shape.translate(-212.5,60.5,0);return shape
+  });
+  const m=canvasMat(128,160,c=>{
+   c.fillStyle=typeof fill==='string'?fill:markInks(c)[fill];c.fillRect(0,0,128,132);
+   c.fillStyle=edge;c.fillRect(0,132,128,28)
+  });
+  // The D crosses the blue stroke. Offset the letter faces so the shared
+  // area cannot flicker between colours at oblique angles.
+  mesh(g,x,y,z,k,k,lo===4?depth+.0015:depth,m)
+ }
+}
+
 function panel(x,y,z,w,h,m,ry=0){return mesh(plane,x,y,z,w,h,1,m,light,ry)}
 function flat(x,y,z,w,d,m){const o=panel(x,y,z,w,d,m);o.rotation.x=-H;return o}
 const transparent={transparent:true,depthWrite:false};
@@ -1242,6 +1293,81 @@ function galleryBindings(){
 'use strict';
 // Washroom off the project exhibition, lengths in metres. +Z points into the lobby.
 const vanityMirrors=[];
+// All 27 covers lie in the same plane. Do one reflected draw for the visible
+// wall, not one probe per object. A matte backing isolates it from the lobby.
+const projectWall={
+ z:-.080, frame:blackSteel.clone(), backing:brushed.clone(), glass:pane.clone(),
+ mix:{value:0}, bounds:new T.Box3(), frustum:new T.Frustum(), vp:new T.Matrix4()
+};
+function fitProjectGlass(){
+ const m=projectWall;
+ m.glass.side=T.FrontSide;
+ m.glass.opacity=.09;
+ m.camera=new T.PerspectiveCamera();
+ m.buffer=new T.WebGLRenderTarget(2,2);
+ m.panels=[];
+ staticRoot.traverse(o=>{if(o.material===m.glass)m.panels.push(o)});
+ // Preserve the room's diffuse light and add a soft reflection in linear space.
+ const finish=m.glass.onBeforeCompile;
+ m.glass.customProgramCacheKey=()=>'project-acrylic';
+ m.glass.onBeforeCompile=function(s,renderer){
+   finish.call(this,s,renderer);
+   s.uniforms.wallReflection={value:m.buffer.texture};
+   s.uniforms.wallWeight=m.mix;
+   const varying='varying vec4 wallScreen;\n';
+   s.vertexShader=varying+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nwallScreen=gl_Position;');
+   const sample=[
+    'vec2 uvWall=wallScreen.xy/wallScreen.w*vec2(-.5,.5)+.5;',
+    'vec2 blur=vec2(.0019,.0026);',
+    'vec3 env=texture2D(wallReflection,uvWall).rgb*0.32;',
+    'env+=0.17*(texture2D(wallReflection,uvWall+blur).rgb+texture2D(wallReflection,uvWall-blur).rgb);',
+    'blur.y=-blur.y;',
+    'env+=0.17*(texture2D(wallReflection,uvWall+blur).rgb+texture2D(wallReflection,uvWall-blur).rgb);',
+    'outgoingLight=mix(outgoingLight,env,wallWeight);',
+    'diffuseColor.a+=wallWeight*(.22+.18*(1.-abs(normal.z)));'
+   ].join('\n');
+   s.fragmentShader=varying+'uniform sampler2D wallReflection;uniform float wallWeight;\n'+s.fragmentShader.replace('#include <opaque_fragment>',sample+'\n#include <opaque_fragment>');
+ };
+ m.glass.needsUpdate=true
+}
+function updateProjectGlass(){
+ const m=projectWall,eye=camera.position;
+ m.mix.value=0;
+ if(eye.z>=m.z-.035||m.bounds.distanceToPoint(eye)>15)return;
+ m.vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+ if(!m.frustum.setFromProjectionMatrix(m.vp).intersectsBox(m.bounds))return;
+ if(!m.camera)fitProjectGlass();
+ // Reuse the buffer while standing still. Refresh occasionally for moving doors.
+ const now=performance.now();
+ if(!m.lastView?.equals(m.vp)||now>=m.refresh){
+    if(!drawPlanar(m,new T.Vector3(0,0,-1),m.z,mobileGPU?480:896))return;
+    if(!m.lastView)m.lastView=new T.Matrix4();
+    m.lastView.copy(m.vp);m.refresh=now+200
+ }
+ m.mix.value=Math.min(1,(15-m.bounds.distanceToPoint(eye))/4)
+}
+
+// Plane equation n dot P + offset = 0, normal facing the viewer.
+// Reflect the lens and clip everything behind the physical face.
+function drawPlanar(m,n,offset,dim){
+ const cam=m.camera.copy(camera,false),dir=camera.getWorldDirection(new T.Vector3()).reflect(n);
+ cam.position.addScaledVector(n,-2*(n.dot(camera.position)+offset));
+ cam.lookAt(dir.add(cam.position));cam.updateMatrixWorld();
+ const clip=new T.Plane(n,offset-.003).applyMatrix4(cam.matrixWorldInverse);
+ const v=new T.Vector4(...clip.normal.toArray(),clip.constant),p=cam.projectionMatrix.elements;
+ const q=new T.Vector4((Math.sign(v.x)+p[8])/p[0],(Math.sign(v.y)+p[9])/p[5],-1,(1+p[10])/p[14]);
+ if(v.dot(q)<.0001)return false;
+ v.multiplyScalar(2/v.dot(q));p[2]=v.x;p[6]=v.y;p[10]=v.z+1;p[14]=v.w;
+ cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+ m.buffer.setSize(Math.round(dim*Math.min(1,camera.aspect)),Math.round(dim/Math.max(1,camera.aspect)));
+ const last=renderer.getRenderTarget();
+ for(const o of m.panels)o.visible=false;
+ try{renderer.setRenderTarget(m.buffer);renderer.render(scene,cam)}
+ finally{renderer.setRenderTarget(last);for(const o of m.panels)o.visible=true}
+ return true
+}
+
+
 function washSymbol(c,x,y,size,female,color){
  c.save();c.translate(x,y);c.scale(size/100,size/100);
  c.strokeStyle=color;c.lineCap='round';c.lineJoin='round';c.lineWidth=4.1;
@@ -1294,8 +1420,10 @@ function washFacade(){
  screen(5.805,-.061,PI,1.984,1.576,false,2.27);
  for(let i=0;i<9;i++)for(let j=0;j<3;j++){
    const x=9.945+i*.596,y=.555+j*.618+(i%2?.245:0);
-   B(x,y,-.043,.565,.571,.035,blackSteel,.009);B(x,y,-.064,.548,.552,.009,brushed);
-   panel(x,y,-.08,.549,.555,pane,PI);
+   const m=projectWall;
+   B(x,y,-.043,.565,.571,.035,m.frame,.009);B(x,y,-.064,.548,.552,.009,m.backing);
+   panel(x,y,m.z,.549,.555,m.glass,PI);
+   for(const side of [-1,1])m.bounds.expandByPoint(new T.Vector3(x+side*.2745,y+side*.2775,m.z));
    for(const s of [-1,1])for(const t of [-1,1])C(x+.252*s,y+t*.255,-.082,.008,.016,chrome,1,8).rotation.x=H
  }
 }
@@ -1522,21 +1650,7 @@ function updateVanity(){
    };
    m.glass.needsUpdate=true
   }
-  const cam=m.camera.copy(camera,false),dir=camera.getWorldDirection(new T.Vector3());
-  cam.position.x=2*m.x-eye.x;dir.x*=-1;cam.lookAt(dir.add(cam.position));cam.updateMatrixWorld();
-  const clip=new T.Plane(new T.Vector3(1,0,0),-m.x-.003).applyMatrix4(cam.matrixWorldInverse);
-  const v=new T.Vector4(...clip.normal.toArray(),clip.constant),p=cam.projectionMatrix.elements;
-  const q=new T.Vector4((Math.sign(v.x)+p[8])/p[0],(Math.sign(v.y)+p[9])/p[5],-1,(1+p[10])/p[14]);
-  if(v.dot(q)<.0001)continue;
-  v.multiplyScalar(2/v.dot(q));p[2]=v.x;p[6]=v.y;p[10]=v.z+1;p[14]=v.w;
-  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-  const dim=mobileGPU?640:1280;
-  m.buffer.setSize(Math.round(dim*Math.min(1,camera.aspect)),Math.round(dim/Math.max(1,camera.aspect)));
-  const last=renderer.getRenderTarget();
-  for(const o of m.panels)o.visible=false;
-  try{renderer.setRenderTarget(m.buffer);renderer.render(scene,cam)}
-  finally{renderer.setRenderTarget(last);for(const o of m.panels)o.visible=true}
-  m.mix.value=.935
+  if(drawPlanar(m,new T.Vector3(1,0,0),-m.x,mobileGPU?640:1280))m.mix.value=.935
  }
 }
 
@@ -3019,11 +3133,13 @@ function fitCapital(){
    }
    c.putImageData(data,0,0);map.needsUpdate=true
  }
- const wordmark=canvasMat(1536,176,(c,w,h)=>{
-   logo(c,233,54,359,'DELTA','#242533');logo(c,233,121,359,'SPACE','#242533');
-   c.save();c.translate(565,88);
+ // Keep the partner symbol and text at their measured position. The left
+ // plaque has its own mounting depth and retains the original aspect ratio.
+ raisedLogo(-22.849+(243-768)*2.85/1536,2.53,.768,.813,.006);
+ const wordmark=canvasMat(3072,352,(c,w,h)=>{
+   c.save();c.scale(2,2);c.save();c.translate(565,88);
    for(let j=0;j<20;j++){c.rotate(TAU/20);c.fillStyle='#16345b';c.fillRect(-5,24,10,51)}
-   c.restore();label(c,'DELTA CAPITAL',689,88,89,'#26252a','left',500)
+   c.restore();label(c,'DELTA CAPITAL',689,88,89,'#26252a','left',500);c.restore()
  },{transparent:true,depthWrite:false});
  panel(-22.849,2.53,.768,2.85,.327,wordmark);
  carpet();hallCabinet();entrance();teaTable();pot();office();
@@ -3300,8 +3416,9 @@ function garden(x,z,w,extension=0){
    }
    seed=savedSeed
  }
- if(w>4){panel(.077,1.58,.36,2.73,.98,illuminatedSign(840,336,(c)=>{c.shadowColor='#14261a';c.shadowBlur=13;logo(c,420,96,523,'DELTA','#e5e4dd');logo(c,420,244,523,'SPACE','#e5e4dd')}))}
- });block(x+extension/2,z-.064,w+extension,.24)
+ if(w>4)raisedLogo(.077,1.58,.343,2.12,.017,true);
+ });block(x+extension/2,z-.064,w+extension,.24);
+ if(w>4)block(x-.077,z-.34,2.12,.062,1.89)
 }
 function bleachers(){
  function step(a,b,p,q,h){
@@ -4430,7 +4547,7 @@ function resizeTour(){
 }
 function renderTour(){
  if(!readyReflect&&(!diffuseFloor||diffuseFloor.image)&&(!diffuseVolume||diffuseVolume.image))captureInterior();
- updateVanity();
+ updateVanity();updateProjectGlass();
  if(!fx){renderer.render(scene,camera);return}
  renderer.setRenderTarget(targetFX);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(sceneFX,camFX)
 }
@@ -4945,7 +5062,7 @@ function frameCamera(dt=.016){
  if(guideFrame){
    const g=guideFrame;
    const u=Math.max(0,1-Math.hypot(x-g.x,z-g.z)/1.3);
-   const fit=clamp(2*Math.atan(g.halfSpan/camera.aspect)*180/PI,walkFov,g.halfSpan>.7?121:112);
+   const fit=clamp(2*Math.atan(g.halfSpan/camera.aspect)*180/PI,g.closeup||walkFov,g.maxFov||(g.halfSpan>.7?121:112));
    const fov=third?walkFov:lerp(walkFov,fit,u*u*(3-2*u));
    if(Math.abs(camera.fov-fov)>1e-5){camera.fov=fov;camera.updateProjectionMatrix()}
    if(!u&&!route)guideFrame=null
@@ -5003,6 +5120,9 @@ if(sharedView==='window'||sharedView==='upper'){
  raisedY=footY(player.x,player.z);$('brief').hidden=true
 }
 const roomViews={
+ 'green-logo':[-11.246,-1.795,PI,-.007,54],
+ 'capital-logo':[-22.922,4.58,0,.194,52],
+ 'projects':[12.32,-3.55,PI,-.073,58],
  ...amenityViews,
  "photo-board": [-13.917, 10.05, -0.018, -0.047, 71], "posters": [-13.509, 18.048, 2.98, -0.041, 61], "merch": [-12.22, 17.405, 2.988, -0.086, 67],
  'logo-wall':logoWallView,
@@ -5060,7 +5180,11 @@ const roomViews={
 if(Object.prototype.hasOwnProperty.call(roomViews,sharedView)){
  const preset=roomViews[sharedView],wide=preset[4];
  const framingMeeting=preset===teaMeetingView;
- fitGuide(preset,framingMeeting ? .66 : ({restrooms:.655,'wash-hall':.69,'wash-door':.734,washbasin:.81,'wash-men':.8,memories:.91,souvenirs:.861,merch:.36,front:.79,posters:.795,'photo-board':.37,'logo-wall':.798,social:.793,boards:.56,sofas:.719,'sofa-side':.74})[sharedView]);
+ fitGuide(preset,framingMeeting ? .66 : ({'green-logo':.842,'capital-logo':.415,projects:.851,restrooms:.655,'wash-hall':.69,'wash-door':.734,washbasin:.81,'wash-men':.8,memories:.91,souvenirs:.861,merch:.36,front:.79,posters:.795,'photo-board':.37,'logo-wall':.798,social:.793,boards:.56,sofas:.719,'sofa-side':.74})[sharedView]);
+ // This plaque is mounted above the tea table. Ease back to walking FOV
+ // as soon as the visitor moves away from its shared close-up.
+ if(sharedView==='capital-logo')guideFrame.closeup=28;
+ if(sharedView==='green-logo'||sharedView==='projects')guideFrame.maxFov=127;
  const [x,z,a,pitch]=framingMeeting?meetingPose():preset;
  if(wide&&wide!==60){$('fov').value=wide;size();controls()}
  Object.assign(player,{x,z,a,pitch});$('brief').hidden=true;
@@ -5113,6 +5237,7 @@ function setScale(){
  overview.position.set(x+77*Math.sin(theta)*Math.cos(phi),centreY+77*Math.sin(phi),z+77*Math.cos(theta)*Math.cos(phi));overview.lookAt(x,centreY,z)
 }
 function drawOverview(){
+ projectWall.mix.value=0;
  for(const m of vanityMirrors)if(m.mix)m.mix.value=0;
  if(!orbitDirty)return;
  orbitDirty=false;setScale();renderer.render(scene,overview)
