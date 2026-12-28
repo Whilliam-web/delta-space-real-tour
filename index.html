@@ -4674,7 +4674,7 @@ function go(i){
  const dest=meeting?[...teaMeetingStop.slice(0,2),...meetingPose()]:stops[i];
  const path=makeRoute(player,dest);
  if(!path){say('请向走廊挪一步，再试一次。','Step toward the aisle and try again.');return}
- fitGuide(dest.slice(2),i>=26 ? [.655,.91,.861][i-26] : dest===logoWallStop ? .798 : meeting ? .66 : i===4 ? .57 : i===18 ? .738 : 0);
+ fitGuide(dest.slice(2),i>=26 ? [.655,.91,.861][i-26] : dest===logoWallStop ? .798 : meeting ? .66 : i===1 ? .855 : i===4 ? .57 : i===18 ? .738 : 0);
  route={dest,path,stuck:0};$('walking').textContent=tr('前往 ','To ')+tr(...dest)
 }
 function updateDoors(dt){
@@ -4859,7 +4859,7 @@ const roomViews={
 if(Object.prototype.hasOwnProperty.call(roomViews,sharedView)){
  const preset=roomViews[sharedView],wide=preset[4];
  const framingMeeting=preset===teaMeetingView;
- fitGuide(preset,framingMeeting ? .66 : ({restrooms:.655,'wash-hall':.69,'wash-door':.734,washbasin:.81,'wash-men':.8,memories:.91,souvenirs:.861,merch:.36,posters:.71,'photo-board':.37,'logo-wall':.798,social:.793,boards:.56,sofas:.719,'sofa-side':.74})[sharedView]);
+ fitGuide(preset,framingMeeting ? .66 : ({restrooms:.655,'wash-hall':.69,'wash-door':.734,washbasin:.81,'wash-men':.8,memories:.91,souvenirs:.861,merch:.36,front:.79,posters:.795,'photo-board':.37,'logo-wall':.798,social:.793,boards:.56,sofas:.719,'sofa-side':.74})[sharedView]);
  const [x,z,a,pitch]=framingMeeting?meetingPose():preset;
  if(wide&&wide!==60){$('fov').value=wide;size();controls()}
  Object.assign(player,{x,z,a,pitch});$('brief').hidden=true
